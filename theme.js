@@ -39,16 +39,14 @@
   addEventListener('storage',e=>{if(e.key===key||e.key===null){mode=choices.includes(e.newValue)?e.newValue:'system';apply();schedule();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){apply();schedule();}});
   function mount(){
-    const nav=document.querySelector('.mast nav');
-    if(!nav)return;
-    const label=document.createElement('label');label.className='theme-picker';
-    const text=document.createElement('span');text.textContent='Theme';
-    select=document.createElement('select');select.setAttribute('aria-label','Website color theme');
+    const mast=document.querySelector('.mast');
+    if(!mast)return;
+    select=document.createElement('select');select.className='theme-picker';select.setAttribute('aria-label','Website color theme');
     for(const [value,title] of [['system','System'],['time','Local time'],['light','Light'],['dark','Dark']]){
       const option=document.createElement('option');option.value=value;option.textContent=title;select.append(option);
     }
     select.value=mode;select.addEventListener('change',()=>setMode(select.value));
-    label.append(text,select);nav.append(label);
+    mast.append(select);mast.classList.add('has-theme-picker');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
