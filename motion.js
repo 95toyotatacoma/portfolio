@@ -91,8 +91,10 @@
   const gazeTargets=[[-.8,0],[.8,0],[0,-.7],[0,.7],[-.6,-.4],[.6,-.4],[-.6,.4],[.6,.4]];
   function curiousController() {
     let from=neutral,to=neutral,start=0,duration=0,next=rand(1000,3000);
-    let blinkStart=rand(3000,6000);
-    return t => {
+    let blinkStart=rand(3000,6000), blinkTime=0;
+    return realTime => {
+      if(realTime>=blinkStart+380) {blinkTime+=380;blinkStart=realTime+rand(3000,6000);}
+      const t=realTime-blinkTime-Math.max(0,Math.min(380,realTime-blinkStart));
       if(t>=next) {
         from=to;
         const candidates=gazeTargets.filter(([x,y])=>x!==from.x||y!==from.y);
@@ -103,8 +105,7 @@
         start=t;next=t+duration+rand(1000,3000);
       }
       const p=blend(from,to,duration?(t-start)/duration:1);
-      if(t>=blinkStart+380) blinkStart=t+rand(3000,6000);
-      const openness=t>=blinkStart?blink(t-blinkStart):1;
+      const openness=realTime>=blinkStart?blink(realTime-blinkStart):1;
       return pose(p.x,p.y,openness,openness);
     };
   }
@@ -149,7 +150,7 @@
   let eyeId=0;
   function buildEye(svg,cx,cy,radius) {
     // A 128-unit OLED canvas viewed through a circular eyepiece.
-    const viewport=make('svg',{x:cx-radius,y:cy-radius,width:radius*2,height:radius*2,viewBox:'0 0 128 128','aria-hidden':'true'});
+    const viewport=make('g',{transform:'translate('+(cx-radius)+' '+(cy-radius)+') scale('+(radius/64)+')','aria-hidden':'true'});
     const id='tomy-eyepiece-'+(++eyeId);
     const defs=make('defs');
     const clip=make('clipPath',{id});
