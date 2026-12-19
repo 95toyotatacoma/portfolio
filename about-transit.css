@@ -1,0 +1,20 @@
+/* About page: two trajectories and a passing sun. */
+.about-transit{margin:clamp(22px,4vw,54px) 0 clamp(24px,3vw,44px);min-width:0}
+.about-transit-stage{width:var(--transit-width,100%);margin-left:calc(-1 * var(--transit-left,0px));margin-right:0;height:clamp(180px,24vw,340px);position:relative;pointer-events:none}
+.about-transit-stage svg{display:block;width:100%;height:100%;overflow:visible}
+.about-transit-track{stroke:var(--ink);stroke-opacity:.72;stroke-width:1.3;vector-effect:non-scaling-stroke}
+.about-transit-controls{display:flex;justify-content:flex-end;padding-top:8px}
+.about-transit-controls .motion-toggle{min-height:36px;font-size:12px;position:relative}
+@media(max-width:620px){.about-transit-stage{height:clamp(160px,47vw,240px)}.about-transit-controls .motion-toggle{min-height:44px}.about-transit{margin:24px 0 26px}}
+@media print{.about-transit{display:none}}
+
+/* Give the larger compact-screen solar arc room while preserving the desktop composition. */
+@media (min-width:621px) and (max-width:1100px){.about-transit-stage{height:clamp(245px,40vw,360px)}}
+@media (max-width:620px){.about-transit-stage{height:clamp(180px,52vw,240px)}}
+
+/* The animation may bleed vertically, but must never extend the scrollable page horizontally. */
+html.about-page,html.about-page body{overflow-x:hidden}
+@supports (overflow:clip){
+  html.about-page,html.about-page body{overflow-x:clip}
+  .about-transit-stage{overflow-x:clip;overflow-y:visible}
+}
